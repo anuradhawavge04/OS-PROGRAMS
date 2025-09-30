@@ -1,0 +1,25 @@
+#include<stdio.h>
+#include<unistd.h>
+#include<stdlib.h>
+int main()
+{
+int pid;
+pid=fork();
+if(pid<0)
+{
+printf("\nError in creation of child process");
+exit(1);
+}
+else if(pid==0)
+{
+printf("\n Hello,i am the child process");
+printf("\n My pid is %d",getpid());
+exit(0);
+}
+else
+{
+printf("\nHello,I am the parent process");
+printf("\n My pid is %d\n",getpid());
+exit(1);
+}
+}

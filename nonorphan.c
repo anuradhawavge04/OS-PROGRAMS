@@ -1,0 +1,17 @@
+#include<stdio.h>
+#include<unistd.h>
+#include<sys/types.h>
+
+int main()
+{
+pid_t p;
+p=fork();
+if(p==0)//child
+{
+printf("I am child having PID %d\n",getpid());
+printf("My parent id is:%d\n",getpid());
+}
+else//parent
+printf("I am parent having PID :%d\n",getpid());
+printf("My child PID is:%d\n",p);
+}
